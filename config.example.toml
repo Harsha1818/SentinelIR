@@ -1,0 +1,14 @@
+[network]
+inbound_sub = "tcp://127.0.0.1:7001"
+intel_pub   = "tcp://127.0.0.1:7002"
+topic_in    = "traffic"
+topic_out   = "intel"
+
+[detector.ddos]
+max_reqs   = 100
+window_s   = 10
+ban_seconds = 300
+
+[logging]
+level = "INFO"
+json_logs = false

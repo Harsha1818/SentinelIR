@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  engine:
+    build: .
+    depends_on: [sim]
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports: ["7002:7002"]
+  sim:
+    image: python:3.12-slim
+    command: python tools/simulator.py
+    working_dir: /sim
+    volumes:
+      - ./tools:/sim/tools
+    ports: ["7001:7001"]
